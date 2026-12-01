@@ -2,7 +2,7 @@
 
 > Deep links for Magic apps: `DeeplinkServiceProvider` wires `app_links` (Universal Links on iOS and macOS, App Links on Android) into a first-match handler chain, `RouteDeeplinkHandler` maps a link's path onto a route with `MagicRoute.to`, tapped pushes from `magic_notifications` enter the same chain, and the `deeplink:install`, `deeplink:generate` and `deeplink:doctor` commands scaffold the config, write the association files and check the install.
 
-**Stack**: Flutter >=3.47.0 · Dart >=3.13.0 · Requires `magic` ^1.0.0 · Runtime deps: `magic`, `app_links`, `dowel` (runs the CLI), `args`. No mocking library.
+**Stack**: Flutter >=3.47.0 · Dart >=3.13.0 · Requires `magic` ^1.3.0 · Runtime deps: `magic`, `app_links`, `dowel` (runs the CLI), `args`. No mocking library.
 
 **Setup**:
 
@@ -54,7 +54,7 @@ The install does not register a handler and does not finish the native setup (iO
 
 ## Platforms
 
-- `AppLinksDriver.isSupported` is true on Android, iOS and macOS and false on tvOS, web, Windows and Linux. Where it is false the provider sets no driver on the manager and subscribes to nothing.
+- `AppLinksDriver.isSupported` is true on Android, iOS and macOS and false on tvOS, web, Windows and Linux. Where it is false the provider sets no driver on the manager and creates no link subscription; the push bridge still installs when `app.bound('notifications')`.
 - iOS and Android are covered by `deeplink:install`, `deeplink:doctor` and `deeplink:generate`. The install sets `FlutterDeepLinkingEnabled` to `false` in `Info.plist`; it cannot place the Android `flutter_deeplinking_enabled` meta-data inside `<activity>`, so that one is by hand.
 - macOS is wired by the provider and covered by nothing else: the entitlement is yours to add and `doctor` does not inspect it.
 - Web: the driver is inert, because GoRouter owns the address bar. Address-bar links need `routing.url_strategy` set to `'path'` and a host rewrite of unknown paths to `index.html`. A tapped push with the tab open still routes through the push bridge, which sits outside the `isSupported` gate.

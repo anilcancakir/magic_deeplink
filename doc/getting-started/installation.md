@@ -31,7 +31,7 @@ dart run magic:dowel deeplink:doctor
 |:------------|:-----------|
 | Dart SDK | `>=3.13.0` |
 | Flutter | `>=3.47.0` |
-| `magic` | `^1.0.0`, installed and bootstrapped: `lib/config/app.dart` declares a `'providers'` list and `lib/main.dart` calls `Magic.init` with `configFactories` |
+| `magic` | `^1.3.0`, installed and bootstrapped: `lib/config/app.dart` declares a `'providers'` list and `lib/main.dart` calls `Magic.init` with `configFactories` |
 
 <a name="running-the-install-command"></a>
 ## Running the Install Command
