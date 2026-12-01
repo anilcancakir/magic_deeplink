@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-01
+
 ### Fixed
 
 - **The `app_links` driver reports itself unsupported on tvOS.** tvOS reports itself as iOS, `app_links` has no tvOS half, and the unguarded link stream threw, so `isSupported` now asks `MagicPlatform.isTvOS` first and the provider skips the driver. `AppLinksDriver` takes optional `isIOS`, `isAndroid` and `isMacOS` arguments so a test can reach every answer from any host. The `magic` floor rises to `^1.3.0`, the release that ships `MagicPlatform`. Behaviour on iOS, Android, macOS and the web is unchanged. (`lib/src/drivers/app_links_driver_io.dart`, `pubspec.yaml`)
