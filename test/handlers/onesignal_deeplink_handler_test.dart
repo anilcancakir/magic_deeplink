@@ -86,6 +86,21 @@ class RecordingDeeplinkManager implements DeeplinkManager {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+/// A deeplink manager whose route is not built, so every link it is handed fails.
+class FailingDeeplinkManager implements DeeplinkManager {
+  @override
+  Future<bool> handleUri(
+    Uri uri, {
+    required DeeplinkSource source,
+    Map<String, dynamic>? payload,
+  }) async {
+    throw StateError('The route is not built yet.');
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   group('OneSignalDeeplinkHandler', () {
     late OneSignalDeeplinkHandler handler;
@@ -280,6 +295,51 @@ void main() {
 
       expect(deeplinks.handled, isEmpty);
       expect(log.entries.where((entry) => entry.level == 'error'), isNotEmpty);
+
+      await notifications.dispose();
+    });
+
+    testWidgets('a push whose link fails to open is logged by scheme and host '
+        'only, with the error still attached', (WidgetTester tester) async {
+      final log = Log.fake();
+      final notifications = FakeNotificationManager();
+
+      handler.setup(FailingDeeplinkManager(), notifications);
+      notifications.publishClick({
+        'deep_link': 'https://example.com/link?code=BCDFGHJK#frag',
+      });
+      notifications.publishClick({
+        'deep_link': 'https://example.com/invitations/abc123secret/accept',
+      });
+      notifications.publishClick({'deep_link': 'watchools://?code=BCDFGHJK'});
+      await tester.pump();
+
+      final failures = log.entries
+          .where(
+            (entry) =>
+                entry.level == 'error' &&
+                entry.message.contains('did not open'),
+          )
+          .toList();
+
+      expect(failures, hasLength(3));
+      expect(failures.first.message, contains('https://example.com'));
+      expect(
+        failures.map((failure) => failure.message).join('\n'),
+        contains('watchools:'),
+      );
+      for (final failure in failures) {
+        expect(failure.message, contains('The route is not built yet.'));
+        for (final secret in [
+          'BCDFGHJK',
+          'abc123secret',
+          '/invitations',
+          '?',
+          '#frag',
+        ]) {
+          expect(failure.message, isNot(contains(secret)));
+        }
+      }
 
       await notifications.dispose();
     });
