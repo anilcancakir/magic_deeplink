@@ -9,6 +9,17 @@ import '../drivers/deeplink_driver.dart';
 import '../handlers/deeplink_handler.dart';
 import '../handlers/onesignal_deeplink_handler.dart';
 
+/// The scheme and host of [uri], the only part of a link a log line may name.
+///
+/// A link can carry a secret in its path, query or fragment, so none of those
+/// reach a log. A host-less custom-scheme link keeps its scheme alone.
+String _schemeAndHost(Uri uri) {
+  if (uri.host.isNotEmpty) return '${uri.scheme}://${uri.host}';
+  if (uri.scheme.isEmpty) return 'a relative link';
+
+  return '${uri.scheme}:';
+}
+
 /// Wires deep linking into a magic application.
 ///
 /// Binds the [DeeplinkManager] singleton in [register], and in [boot] reads
@@ -138,7 +149,7 @@ class DeeplinkServiceProvider extends ServiceProvider {
       if (Magic.bound('log')) {
         Log.error(
           '[deeplink] Routing an incoming deep link failed, so the app did not '
-          'open $uri: $error',
+          'open ${_schemeAndHost(uri)}: $error',
         );
       }
     }

@@ -226,6 +226,21 @@ class CapturingHandler implements DeeplinkHandler {
   }
 }
 
+/// A handler whose route is not built, so every link it takes fails to open.
+class FailingHandler implements DeeplinkHandler {
+  @override
+  bool canHandle(Uri uri) => true;
+
+  @override
+  Future<bool> handle(
+    Uri uri, {
+    required DeeplinkSource source,
+    Map<String, dynamic>? payload,
+  }) async {
+    throw StateError('The route is not built yet.');
+  }
+}
+
 void main() {
   group('DeeplinkServiceProvider', () {
     late MagicApp app;
@@ -454,6 +469,55 @@ void main() {
       // delivery the whole feature now rests on.
       expect(handler.handled, [Uri.parse('https://uptizm.com/monitors/7')]);
       expect(handler.sources, [DeeplinkSource.osLink]);
+    });
+
+    testWidgets('a link that fails to open is logged by scheme and host only, '
+        'with the error still attached', (WidgetTester tester) async {
+      await MagicApp.init(
+        configs: [
+          {
+            'deeplink': {'enabled': true, 'driver': 'app_links'},
+          },
+        ],
+      );
+
+      final log = Log.fake();
+      final driver = FakeDeeplinkDriver();
+      DeeplinkManager().registerHandler(FailingHandler());
+
+      provider = DeeplinkServiceProvider(app, driverFactory: () => driver);
+      await app.register(provider);
+      await app.boot();
+      await tester.pump();
+
+      driver.emit(Uri.parse('https://example.com/link?code=BCDFGHJK#frag'));
+      driver.emit(
+        Uri.parse('https://example.com/invitations/abc123secret/accept'),
+      );
+      await tester.pump();
+
+      final failures = log.entries
+          .where(
+            (entry) =>
+                entry.level == 'error' &&
+                entry.message.contains('did not open'),
+          )
+          .toList();
+
+      expect(failures, hasLength(2));
+      for (final failure in failures) {
+        expect(failure.message, contains('https://example.com'));
+        expect(failure.message, contains('The route is not built yet.'));
+        for (final secret in [
+          'BCDFGHJK',
+          'abc123secret',
+          '/invitations',
+          '?',
+          '#frag',
+        ]) {
+          expect(failure.message, isNot(contains(secret)));
+        }
+      }
     });
 
     testWidgets('routes a push click carrying deep_link when notifications is '

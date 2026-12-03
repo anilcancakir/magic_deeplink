@@ -6,6 +6,17 @@ import 'package:magic/magic.dart';
 import '../deeplink_manager.dart';
 import 'deeplink_handler.dart';
 
+/// The scheme and host of [uri], the only part of a link a log line may name.
+///
+/// A link can carry a secret in its path, query or fragment, so none of those
+/// reach a log. A host-less custom-scheme link keeps its scheme alone.
+String _schemeAndHost(Uri uri) {
+  if (uri.host.isNotEmpty) return '${uri.scheme}://${uri.host}';
+  if (uri.scheme.isEmpty) return 'a relative link';
+
+  return '${uri.scheme}:';
+}
+
 /// **Turns a tapped push notification into a deep link.**
 ///
 /// The bridge between `magic_notifications` and this package, and the only
@@ -227,7 +238,7 @@ class OneSignalDeeplinkHandler {
     } catch (error) {
       _report(
         'Routing the deep link a tapped push carried failed, so the '
-        'notification did not open $uri: $error',
+        'notification did not open ${_schemeAndHost(uri)}: $error',
       );
     }
   }
