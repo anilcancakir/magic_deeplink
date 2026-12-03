@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-03
+
 ### Fixed
 
 - **A link that failed to open is logged by its scheme and host only.** The two error lines for a failed deep link quoted the whole URI, and a link can carry a secret in its path, query or fragment, such as a sign-in code or an invitation token. They now name `scheme://host`, or the scheme alone for a host-less custom-scheme link. The routing error is still logged as before. (`lib/src/providers/deeplink_service_provider.dart`, `lib/src/handlers/onesignal_deeplink_handler.dart`)
