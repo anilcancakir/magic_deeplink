@@ -91,4 +91,4 @@ Every feature, fix, or refactor goes through red-green-refactor: write a failing
 - `changelog.yml`: a PR that changes `lib/`, `install.yaml` or `assets/stubs/` must also change `CHANGELOG.md`; Dependabot, `release:` PRs and the `skip-changelog` label are exempt
 - `docs-link-check.yml`: every PR runs `python3 tool/check-docs.py` and an offline lychee pass; Mondays an external-link pass
 - `publish.yml`: tag on master → version stamps (tag, pubspec, skill) → analyze, format, test, dry-run, pana 160/160, changelog section → OIDC publish → GitHub Release → skill mirrored to the registry
-- `dependabot-auto-merge.yml` arms minor and patch Actions bumps; `dispatch-to-registry.yml` is the skill mirror `publish.yml` calls
+- `dependabot-auto-merge.yml` arms the `minor-and-patch` Dependabot group, except a PR that edits a workflow (every Actions bump), which waits for review; `dispatch-to-registry.yml` is the skill mirror `publish.yml` calls
