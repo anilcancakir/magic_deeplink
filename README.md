@@ -32,7 +32,7 @@
 | Import | `package:magic_deeplink/magic_deeplink.dart` |
 | Entry points | `DeeplinkServiceProvider` (wiring), `DeeplinkManager()` (the singleton), `RouteDeeplinkHandler`, `TenantSwitchGate`, `DeeplinkHandler` (the contract), `DeeplinkDriver`, `AppLinksDriver`; `deeplink:install`, `deeplink:generate`, `deeplink:doctor` (CLI) |
 | Platforms | Links are delivered on Android, iOS and macOS. tvOS, web, Windows and Linux wire no driver; on web a tapped push still routes. The CLI covers iOS and Android only. |
-| Requires | Dart >=3.13, Flutter >=3.47, `magic` ^1.3.0 |
+| Requires | Dart >=3.13, Flutter >=3.47, `magic` ^1.16.0 |
 | Dependencies | `magic`, `app_links`, `dowel`, `args` |
 | License | MIT |
 

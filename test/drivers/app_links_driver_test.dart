@@ -60,6 +60,18 @@ void main() {
         expect(driver.isSupported, isFalse);
       });
 
+      test('is false on flutter-tester, which reports its host', () {
+        MagicPlatform.debugFlutterTesterOverride = true;
+        addTearDown(() => MagicPlatform.debugFlutterTesterOverride = null);
+        final driver = AppLinksDriver(
+          isIOS: false,
+          isAndroid: false,
+          isMacOS: true,
+        );
+
+        expect(driver.isSupported, isFalse);
+      });
+
       test('is false on tvOS, which reports itself as iOS', () {
         MagicPlatform.debugTvOSOverride = true;
         addTearDown(() => MagicPlatform.debugTvOSOverride = null);

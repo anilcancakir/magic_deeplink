@@ -19,7 +19,7 @@ dart run magic:dowel plugin:install magic_deeplink
 dart run magic:dowel deeplink:doctor
 ```
 
-Requires Dart >=3.13, Flutter >=3.47 and `magic` ^1.3.0. The installer publishes `lib/config/deeplink.dart`, adds `DeeplinkServiceProvider` to `lib/config/app.dart`, adds the `deeplinkConfig` factory to `lib/main.dart` and sets `FlutterDeepLinkingEnabled` to `false` in `ios/Runner/Info.plist`. It registers no handler and does not touch the Android manifest. Import only the barrel: `package:magic_deeplink/magic_deeplink.dart`.
+Requires Dart >=3.13, Flutter >=3.47 and `magic` ^1.16.0. The installer publishes `lib/config/deeplink.dart`, adds `DeeplinkServiceProvider` to `lib/config/app.dart`, adds the `deeplinkConfig` factory to `lib/main.dart` and sets `FlutterDeepLinkingEnabled` to `false` in `ios/Runner/Info.plist`. It registers no handler and does not touch the Android manifest. Import only the barrel: `package:magic_deeplink/magic_deeplink.dart`.
 
 ## Setup rules
 

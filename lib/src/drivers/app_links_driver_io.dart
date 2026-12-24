@@ -31,7 +31,8 @@ class AppLinksDriver extends DeeplinkDriver {
   String get name => 'app_links';
 
   /// False on tvOS, which reports itself as iOS but has no `app_links` half:
-  /// its link stream throws. The tvOS check comes first for that reason.
+  /// its link stream throws. False on `flutter-tester` too, which reports the
+  /// host and has no plugin at all. Both checks come first for that reason.
   ///
   /// No try/catch: this file compiles only where `dart.library.io` resolves,
   /// so `Platform` is real here and these getters cannot throw. The guard this
@@ -39,7 +40,7 @@ class AppLinksDriver extends DeeplinkDriver {
   /// case instead.
   @override
   bool get isSupported {
-    if (MagicPlatform.isTvOS) {
+    if (MagicPlatform.isTvOS || MagicPlatform.isFlutterTester) {
       return false;
     }
 

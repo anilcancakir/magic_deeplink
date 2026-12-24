@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The `app_links` driver reports itself unsupported on `flutter-tester`.** `flutter run -d flutter-tester` reports the host's platform and has no native plugins, so on a Mac the provider listened to the link stream and every start showed a `MissingPluginException`. `isSupported` now asks `MagicPlatform.isFlutterTester` first, and the `magic` floor rises to `^1.16.0`, the release that ships it. Behaviour on every other platform is unchanged. (`lib/src/drivers/app_links_driver_io.dart`, `pubspec.yaml`)
+
 ## [1.0.3] - 2026-12-03
 
 ### Fixed
