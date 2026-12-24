@@ -71,7 +71,7 @@ body:
     id: plugin-version
     attributes:
       label: Magic Deeplink Version
-      placeholder: "1.0.3"
+      placeholder: "1.0.4"
     validations:
       required: true
 
