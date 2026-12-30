@@ -494,7 +494,7 @@ void main() {
       driver.emit(
         Uri.parse('https://example.com/invitations/abc123secret/accept'),
       );
-      driver.emit(Uri.parse('watchools:/link?code=BCDFGHJK'));
+      driver.emit(Uri.parse('exampletv:/link?code=BCDFGHJK'));
       driver.emit(Uri.parse('/invitations/abc123secret/accept'));
       await tester.pump();
 
@@ -509,7 +509,7 @@ void main() {
       expect(failures, hasLength(4));
       expect(failures[0].message, contains('https://example.com'));
       expect(failures[1].message, contains('https://example.com'));
-      expect(failures[2].message, contains('open watchools::'));
+      expect(failures[2].message, contains('open exampletv::'));
       expect(failures[3].message, contains('open a relative link:'));
       for (final failure in failures) {
         expect(failure.message, contains('The route is not built yet.'));
