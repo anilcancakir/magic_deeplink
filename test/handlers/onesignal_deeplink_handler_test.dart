@@ -311,7 +311,7 @@ void main() {
       notifications.publishClick({
         'deep_link': 'https://example.com/invitations/abc123secret/accept',
       });
-      notifications.publishClick({'deep_link': 'watchools://?code=BCDFGHJK'});
+      notifications.publishClick({'deep_link': 'exampletv://?code=BCDFGHJK'});
       await tester.pump();
 
       final failures = log.entries
@@ -326,7 +326,7 @@ void main() {
       expect(failures.first.message, contains('https://example.com'));
       expect(
         failures.map((failure) => failure.message).join('\n'),
-        contains('watchools:'),
+        contains('exampletv:'),
       );
       for (final failure in failures) {
         expect(failure.message, contains('The route is not built yet.'));
