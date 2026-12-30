@@ -21,7 +21,7 @@ dependencies:
   # The floor names magic 1.16.0, the first release with
   # `MagicPlatform.isFlutterTester`, so `^1.16.0` takes every later 1.x
   # release.
-  magic: ^1.16.0
+  magic: ">=1.16.0 <3.0.0"
   dowel: ^1.0.0
   app_links: ^7.2.2
   args: ^2.7.0
